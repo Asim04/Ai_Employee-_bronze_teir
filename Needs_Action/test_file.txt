@@ -1,0 +1,4 @@
+This is a test file to demonstrate the AI Employee system.
+
+The filesystem watcher should detect this file, create a processing request in Needs_Action,
+and the orchestrator should process it, creating a plan and moving the original file to Done.

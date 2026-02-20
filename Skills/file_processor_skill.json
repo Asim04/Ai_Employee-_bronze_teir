@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "name": "file_processor",
+  "description": "Processes files dropped in the inbox and creates action items",
+  "functions": [
+    {
+      "name": "process_incoming_file",
+      "description": "Process an incoming file by creating a task in Needs_Action folder",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Path to the incoming file"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "Priority level for the task"
+          }
+        },
+        "required": ["file_path", "priority"]
+      }
+    },
+    {
+      "name": "update_dashboard",
+      "description": "Updates the dashboard with recent activity",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "activity": {
+            "type": "string",
+            "description": "Description of the activity to log"
+          }
+        },
+        "required": ["activity"]
+      }
+    },
+    {
+      "name": "create_task_plan",
+      "description": "Creates a detailed plan for completing a task",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_description": {
+            "type": "string",
+            "description": "Description of the task to plan for"
+          },
+          "output_file": {
+            "type": "string",
+            "description": "Name for the output plan file"
+          }
+        },
+        "required": ["task_description", "output_file"]
+      }
+    }
+  ],
+  "config": {
+    "runtime": "python",
+    "entry_point": "../orchestrator.py"
+  }
+}

@@ -1,0 +1,5 @@
+This is a second test file to fully demonstrate the AI Employee system functionality.
+
+The file system watcher should detect this file and create a processing request in Needs_Action.
+Then the orchestrator should process it, creating a plan and moving the file to Done.
+This demonstrates the complete workflow in action.
